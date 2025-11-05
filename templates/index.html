@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI House Price Predictor</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🏠 AI House Price Prediction</h1>
+    <form method="POST" action="/predict">
+      <label>Area (in sq ft):</label>
+      <input type="number" name="area" step="any" required><br>
+
+      <label>Bedrooms:</label>
+      <input type="number" name="bedrooms" min="1" required><br>
+
+      <label>Bathrooms:</label>
+      <input type="number" name="bathrooms" min="1" required><br>
+
+      <label>Age of Property (years):</label>
+      <input type="number" name="age" min="0" required><br>
+
+      <button type="submit">Predict Price</button>
+    </form>
+    {% if result %}
+    <h2 class="result">{{ result }}</h2>
+    {% endif %}
+  </div>
+</body>
+</html>
